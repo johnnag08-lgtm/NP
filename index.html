@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>John Prashant Nag — HR Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#C9A84C;--gold-light:#F0D078;--gold-pale:#F7EBC8;--gold-dim:#7A6128;--black:#060608;--black-2:#0D0C10;--black-3:#131118;--velvet:#180E22;--velvet-2:#1E1030;--white:#F5EFE0;--white-dim:#B8AA90}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* CURSOR */
+*{cursor:none!important}
+.cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:999999;top:0;left:0;margin-top:-6px;margin-left:-6px;box-shadow:0 0 10px rgba(201,168,76,.8),0 0 22px rgba(201,168,76,.3);transition:width .22s,height .22s,margin .22s,background .22s;display:none}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,.55);border-radius:50%;pointer-events:none;z-index:999998;top:0;left:0;margin-top:-18px;margin-left:-18px;transition:width .28s,height .28s,margin .28s,border-color .28s;display:none}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* MODAL */
+#voiceModal{position:fixed;inset:0;z-index:10000;background:rgba(6,6,8,.97);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(20px);animation:fadeIn .8s ease;transition:opacity .6s ease}
+#voiceModal.hide{opacity:0;pointer-events:none}
+.modal-inner{text-align:center;padding:60px 50px;border:1px solid var(--gold-dim);background:linear-gradient(160deg,var(--velvet) 0%,var(--black-2) 100%);max-width:520px;width:90%;position:relative;overflow:hidden}
+.modal-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.14) 0%,transparent 70%);pointer-events:none}
+.modal-ornament{font-family:'Cinzel',serif;color:var(--gold);font-size:.74rem;letter-spacing:.42em;text-transform:uppercase;margin-bottom:28px;opacity:.7}
+.modal-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold-pale);font-weight:400;line-height:1.25;margin-bottom:20px;font-style:italic}
+.modal-sub{font-size:1.08rem;color:var(--white-dim);line-height:1.75;margin-bottom:40px;font-weight:300}
+.modal-wave{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:30px;height:36px}
+.wave-bar{width:3px;background:var(--gold);border-radius:2px;animation:wv 1.2s ease-in-out infinite;opacity:.8}
+.wave-bar:nth-child(1){height:12px;animation-delay:0s}.wave-bar:nth-child(2){height:22px;animation-delay:.1s}.wave-bar:nth-child(3){height:30px;animation-delay:.2s}.wave-bar:nth-child(4){height:22px;animation-delay:.3s}.wave-bar:nth-child(5){height:14px;animation-delay:.4s}.wave-bar:nth-child(6){height:26px;animation-delay:.5s}.wave-bar:nth-child(7){height:18px;animation-delay:.6s}
+@keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.4)}}
+.modal-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dim),var(--gold),var(--gold-light));color:var(--black);border:none;padding:14px 40px;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;transition:all .3s;position:relative;overflow:hidden}
+.btn-gold::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.18);transform:translateX(-100%);transition:transform .4s}
+.btn-gold:hover::after{transform:translateX(100%)}
+.btn-ghost{background:transparent;color:var(--white-dim);border:1px solid var(--gold-dim);padding:14px 40px;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;transition:all .3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* NARRATION PANEL */
+#narrationBar{position:fixed;bottom:0;left:0;right:0;z-index:5000;display:none;flex-direction:column;background:linear-gradient(180deg,transparent 0%,rgba(6,6,8,.98) 28%);padding:14px 0 0}
+#narrationBar.on{display:flex}
+.narr-inner{width:100%;max-width:920px;margin:0 auto;padding:0 28px 10px}
+.narr-prog-wrap{width:100%;height:2px;background:rgba(201,168,76,.1);margin-bottom:8px;border-radius:2px;overflow:hidden}
+.narr-prog{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0%;transition:width .35s ease;border-radius:2px}
+.narr-lines{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:8px;overflow:hidden;max-height:66px}
+.n-line{font-family:'Cormorant Garamond',serif;text-align:center;transition:all .4s ease;padding:0 8px;line-height:1.4}
+.n-line.prev{font-size:clamp(9px,1.2vw,11px);color:rgba(122,97,40,.35);font-style:italic}
+.n-line.active{font-size:clamp(12px,1.8vw,15px);color:var(--gold-pale);font-style:italic;font-weight:400;text-shadow:0 0 22px rgba(201,168,76,.4)}
+.n-line.next{font-size:clamp(9px,1.2vw,11px);color:rgba(184,170,144,.2);font-style:italic}
+.narr-ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.narr-meta{display:flex;align-items:center;gap:10px}
+.narr-waves{display:flex;gap:2px;align-items:center}
+.nb{width:2px;background:var(--gold);border-radius:2px;animation:wv .8s ease-in-out infinite}
+.nb:nth-child(1){height:4px;animation-delay:0s}.nb:nth-child(2){height:9px;animation-delay:.1s}.nb:nth-child(3){height:6px;animation-delay:.2s}.nb:nth-child(4){height:11px;animation-delay:.3s}.nb:nth-child(5){height:5px;animation-delay:.15s}
+.narr-lbl{font-family:'Cinzel',serif;font-size:.54rem;letter-spacing:.38em;color:var(--gold);opacity:.8;text-transform:uppercase}
+.narr-cnt{font-family:'Cinzel',serif;font-size:.54rem;letter-spacing:.2em;color:var(--white-dim)}
+.stop-btn{background:transparent;border:1px solid var(--gold-dim);color:var(--white-dim);padding:4px 14px;font-family:'Cinzel',serif;font-size:.54rem;letter-spacing:.25em;text-transform:uppercase;transition:all .3s}
+.stop-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 40px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(6,6,8,.95);backdrop-filter:blur(20px);padding:14px 40px;border-bottom:1px solid rgba(201,168,76,.1)}
+.nav-logo{font-family:'Cinzel',serif;color:var(--gold);font-size:.85rem;letter-spacing:.35em}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.3em;color:var(--white-dim);text-decoration:none;transition:color .3s;text-transform:uppercase}
+.nav-links a:hover{color:var(--gold)}
+@media(max-width:640px){.nav-links{display:none}}
+
+main{position:relative;z-index:1}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 30px 80px;position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(24,14,34,.9) 0%,var(--black) 70%)}
+.hero-eyebrow{font-family:'Cinzel',serif;color:var(--gold);font-size:.7rem;letter-spacing:.55em;text-transform:uppercase;margin-bottom:28px;opacity:0;animation:slideUp 1s ease .5s forwards}
+/* NAG inline — no clip issue */
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,9vw,8rem);font-weight:700;line-height:1.08;color:var(--gold-pale);opacity:0;animation:slideUp 1s ease .7s forwards;text-shadow:0 0 80px rgba(201,168,76,.32);padding-bottom:.06em}
+.hero-name .nag{color:var(--gold);font-style:italic}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.2vw,1.7rem);color:var(--white-dim);font-weight:300;letter-spacing:.15em;margin-top:22px;opacity:0;animation:slideUp 1s ease .9s forwards}
+.hero-div{display:flex;align-items:center;gap:20px;margin:36px auto;opacity:0;animation:slideUp 1s ease 1.1s forwards;max-width:280px}
+.dl{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.dl.r{background:linear-gradient(90deg,var(--gold),transparent)}.dg{color:var(--gold);font-size:1rem}
+.hero-tagline{font-size:clamp(.95rem,1.7vw,1.22rem);color:var(--white-dim);max-width:620px;line-height:1.88;font-style:italic;opacity:0;animation:slideUp 1s ease 1.3s forwards}
+.hero-stats{display:flex;gap:clamp(26px,5.5vw,68px);margin-top:60px;flex-wrap:wrap;justify-content:center;opacity:0;animation:slideUp 1s ease 1.5s forwards}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--gold);font-weight:700}
+.stat-label{font-size:.8rem;color:var(--white-dim);letter-spacing:.1em;margin-top:5px}
+.scroll-hint{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s ease 2s forwards}
+.scroll-hint span{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.45em;color:var(--gold);opacity:.6}
+.scroll-arrow{width:1px;height:50px;background:linear-gradient(180deg,var(--gold),transparent);animation:sa 2s ease infinite}
+@keyframes sa{0%{opacity:0;transform:scaleY(.3) translateY(-10px)}50%{opacity:1}100%{opacity:0;transform:scaleY(1) translateY(10px)}}
+
+/* COMMON */
+section{padding:100px 30px;position:relative}
+.sw{max-width:1100px;margin:0 auto}
+.sl{font-family:'Cinzel',serif;color:var(--gold);font-size:.67rem;letter-spacing:.5em;text-transform:uppercase;margin-bottom:16px;opacity:.75}
+.st{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.6rem);color:var(--gold-pale);font-weight:400;line-height:1.2;margin-bottom:52px;position:relative}
+.st::after{content:'';position:absolute;bottom:-18px;left:0;width:60px;height:1px;background:var(--gold)}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-38px);transition:opacity .9s ease,transform .9s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(38px);transition:opacity .9s ease,transform .9s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ABOUT */
+#about{background:linear-gradient(180deg,var(--black) 0%,var(--velvet) 50%,var(--black) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.aqm{font-family:'Playfair Display',serif;font-size:7.5rem;color:var(--gold);opacity:.13;line-height:.7;margin-bottom:-18px;display:block}
+.about-quote{font-size:clamp(1.1rem,1.9vw,1.5rem);font-style:italic;line-height:1.78;color:var(--white);border-left:2px solid var(--gold);padding-left:30px;margin-bottom:28px}
+.about-body{font-size:.98rem;color:var(--white-dim);line-height:1.95}
+.about-card{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(30,16,48,.85));border:1px solid rgba(201,168,76,.2);padding:40px;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle,rgba(201,168,76,.13),transparent);border-bottom-left-radius:100%}
+.ii{margin-bottom:22px}
+.il{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.3em;color:var(--gold);margin-bottom:5px}
+.iv{font-size:.96rem;color:var(--white)}
+.iv a{color:var(--gold-light);text-decoration:none}
+.iv a:hover{color:var(--gold-pale);text-decoration:underline}
+
+/* TIMELINE */
+#journey{background:var(--black-2)}
+.timeline{position:relative}
+.tspine{position:absolute;left:30px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--gold-dim),var(--gold),var(--gold-dim));opacity:.4}
+@media(min-width:768px){.tspine{left:50%}}
+.ti{display:flex;gap:40px;margin-bottom:70px;position:relative;padding-left:80px;align-items:flex-start}
+@media(min-width:768px){.ti{padding-left:0}.ti:nth-child(odd){flex-direction:row-reverse;padding-right:calc(50% + 60px)}.ti:nth-child(even){padding-left:calc(50% + 60px)}}
+.tdot{position:absolute;left:22px;top:20px;width:18px;height:18px;border-radius:50%;border:2px solid var(--gold);background:var(--black);z-index:2;box-shadow:0 0 16px rgba(201,168,76,.5);transition:transform .3s,box-shadow .3s}
+@media(min-width:768px){.tdot{left:calc(50% - 9px)}}
+.ti:hover .tdot{transform:scale(1.4);box-shadow:0 0 30px rgba(201,168,76,.8)}
+.tcard{background:linear-gradient(135deg,var(--black-3),var(--velvet));border:1px solid rgba(201,168,76,.15);padding:36px;flex:1;position:relative;overflow:hidden;transition:border-color .4s,transform .4s}
+.tcard:hover{border-color:rgba(201,168,76,.45);transform:translateY(-4px)}
+.tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.tcard:hover::before{opacity:1}
+.tp{font-family:'Cinzel',serif;font-size:.63rem;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.tr{font-family:'Playfair Display',serif;font-size:1.48rem;color:var(--gold-pale);margin-bottom:6px;font-weight:600}
+.tc{font-size:.96rem;color:var(--white-dim);margin-bottom:18px;font-style:italic}
+.td{font-size:.94rem;color:var(--white-dim);line-height:1.85}
+.ttags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold-dim);padding:4px 12px;background:rgba(201,168,76,.04);text-transform:uppercase}
+
+/* SKILLS */
+#skills{background:linear-gradient(180deg,var(--black) 0%,rgba(24,14,34,.5) 100%)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.sc{background:linear-gradient(145deg,var(--black-3),var(--velvet));border:1px solid rgba(201,168,76,.12);padding:32px;transition:all .4s;position:relative;overflow:hidden}
+.sc:hover{border-color:rgba(201,168,76,.4);transform:translateY(-6px)}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-dim));transform:scaleX(0);transition:transform .4s}
+.sc:hover::after{transform:scaleX(1)}
+.si{font-size:1.8rem;margin-bottom:16px}
+.scn{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.sl2{list-style:none}
+.sl2 li{font-size:.93rem;color:var(--white-dim);padding:6px 0;border-bottom:1px solid rgba(201,168,76,.07);display:flex;align-items:center;gap:10px}
+.sl2 li::before{content:'◆';font-size:.44rem;color:var(--gold);opacity:.6}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--black-2)}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.ac{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(6,6,8,.9));border:1px solid rgba(201,168,76,.22);padding:40px;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.ac:hover{border-color:var(--gold);transform:translateY(-6px)}
+.ac::before{content:'';position:absolute;top:-40px;left:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(201,168,76,.1),transparent);border-radius:50%}
+.an{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--gold);font-weight:700;display:block;margin-bottom:12px}
+.at{font-size:.96rem;color:var(--white-dim);line-height:1.65}
+
+/* EDUCATION */
+#education{background:linear-gradient(180deg,var(--black) 0%,var(--velvet) 100%)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:768px){.edu-grid{grid-template-columns:1fr}}
+.edu-card{background:linear-gradient(135deg,var(--black-3),rgba(24,14,34,.9));border:1px solid rgba(201,168,76,.18);padding:36px;transition:all .4s}
+.edu-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.ed{font-family:'Playfair Display',serif;font-size:1.28rem;color:var(--gold-pale);margin-bottom:8px;font-weight:600}
+.es{font-size:.96rem;color:var(--white-dim);font-style:italic;margin-bottom:10px;line-height:1.6}
+.ep{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.3em;color:var(--gold)}
+
+/* CERTS */
+#certifications{background:var(--black-3)}
+.cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ci{display:flex;align-items:center;gap:18px;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.1);padding:20px 24px;transition:all .4s}
+.ci:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.08)}
+.cg{color:var(--gold);font-size:.78rem;flex-shrink:0}
+.cn{font-size:.93rem;color:var(--white-dim)}
+
+/* CONTACT */
+#contact{background:radial-gradient(ellipse at 50% 100%,var(--velvet) 0%,var(--black) 60%);text-align:center}
+.ce{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,3vw,2rem);color:var(--gold-light);font-style:italic;text-decoration:none;display:inline-block;border-bottom:1px solid var(--gold-dim);padding-bottom:6px;transition:all .3s;margin-bottom:14px}
+.ce:hover{color:var(--gold-pale);border-bottom-color:var(--gold)}
+.cinfo{font-size:1rem;color:var(--white-dim);margin-bottom:8px}
+.cdiv{margin:40px auto;width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fs{font-family:'Playfair Display',serif;font-style:italic;font-size:1.04rem;color:var(--gold-dim);margin-top:60px}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<!-- MODAL -->
+<div id="voiceModal">
+  <div class="modal-inner">
+    <div class="modal-ornament">✦ &nbsp;Welcome&nbsp; ✦</div>
+    <div class="modal-wave">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+    <h2 class="modal-title">Welcome to<br/>John Prashant Nag's Portfolio</h2>
+    <p class="modal-sub">Shall I narrate John's career journey for you with a soft, personal voice — or would you like to explore at your own pace?</p>
+    <div class="modal-btns">
+      <button class="btn-gold" onclick="startNarration()">🔊 &nbsp;Yes, Please</button>
+      <button class="btn-ghost" onclick="closeModal()">Explore Silently</button>
+    </div>
+  </div>
+</div>
+
+<!-- NARRATION PANEL -->
+<div id="narrationBar">
+  <div class="narr-inner">
+    <div class="narr-prog-wrap"><div class="narr-prog" id="narrProg"></div></div>
+    <div class="narr-lines">
+      <div class="n-line prev"   id="lPrev"></div>
+      <div class="n-line active" id="lActive"></div>
+      <div class="n-line next"   id="lNext"></div>
+    </div>
+    <div class="narr-ctrl">
+      <div class="narr-meta">
+        <div class="narr-waves"><div class="nb"></div><div class="nb"></div><div class="nb"></div><div class="nb"></div><div class="nb"></div></div>
+        <span class="narr-lbl">Narrating</span>
+        <span class="narr-cnt" id="narrCnt">1 / 12</span>
+      </div>
+      <button class="stop-btn" onclick="stopNarration()">■ &nbsp;Stop</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">J P N</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Highlights</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Human Resources · Talent Acquisition · People Strategy</div>
+  <h1 class="hero-name">John Prashant <span class="nag">Nag</span></h1>
+  <p class="hero-title">HR Executive &nbsp;·&nbsp; Talent Architect &nbsp;·&nbsp; People's Champion</p>
+  <div class="hero-div"><div class="dl"></div><div class="dg">◆</div><div class="dl r"></div></div>
+  <p class="hero-tagline">"Where precision meets people — 3.5+ years of building bridges between exceptional talent and visionary organisations."</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" data-count="70000">0</div><div class="stat-label">Talent Pool Built</div></div>
+    <div class="stat"><div class="stat-num" data-count="50">0</div><div class="stat-label">Offers in 8 Months</div></div>
+    <div class="stat"><div class="stat-num" data-count="10000">0</div><div class="stat-label">LinkedIn Network</div></div>
+    <div class="stat"><div class="stat-num" data-count="81" data-suffix="K+">0</div><div class="stat-label">Engagement Impressions</div></div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sw about-grid">
+    <div class="reveal-left">
+      <div class="sl">✦ About</div>
+      <h2 class="st">The Human Behind<br/><em>the Hiring</em></h2>
+      <span class="aqm">"</span>
+      <blockquote class="about-quote">I don't just fill positions — I connect people to possibilities that transform careers and companies alike.</blockquote>
+      <p class="about-body">With over 3.5 years of experience spanning IT and non-IT recruitment, John brings a rare blend of technical understanding and human intuition to every hire. From engineering roots in Coimbatore to the dynamic corridors of Pune's tech ecosystem, his journey reflects a deliberate, passionate pursuit of excellence in people strategy.</p>
+    </div>
+    <div class="reveal-right">
+      <div class="about-card">
+        <div class="ii"><div class="il">Location</div><div class="iv">Pune → Relocating to Hyderabad</div></div>
+        <div class="ii"><div class="il">Specialisation</div><div class="iv">Talent Acquisition · Full-Cycle Recruitment</div></div>
+        <div class="ii"><div class="il">Email</div><div class="iv"><a href="mailto:johnnag08@gmail.com">johnnag08@gmail.com</a></div></div>
+        <div class="ii"><div class="il">Phone</div><div class="iv">+91 7010414524</div></div>
+        <div class="ii"><div class="il">LinkedIn</div><div class="iv"><a href="https://www.linkedin.com/in/john-prashant-nag-49561b155" target="_blank">Connect with John →</a></div></div>
+        <div class="ii"><div class="il">Status</div><div class="iv" style="color:var(--gold)">Serving Notice · Open to Opportunities</div></div>
+        <div class="ii"><div class="il">Languages</div><div class="iv">English · Hindi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Career Timeline</div><h2 class="st">A Journey of<br/><em>Growth &amp; Purpose</em></h2></div>
+    <div class="timeline">
+      <div class="tspine"></div>
+      <div class="ti reveal">
+        <div class="tdot"></div>
+        <div class="tcard">
+          <div class="tp">OCT 2022 — APR 2023</div>
+          <div class="tr">HR Trainee</div>
+          <div class="tc">360 Realtors LLP · Bangalore, Karnataka</div>
+          <div class="td">The foundation of a career built on purpose. Supported full recruitment lifecycle — job posting, sourcing, screening, and onboarding. Conducted induction sessions on policy, KPI, and payroll structure. Participated actively in campus hiring drives, evaluating group discussions.</div>
+          <div class="ttags"><span class="tag">Onboarding</span><span class="tag">Campus Hiring</span><span class="tag">HR Operations</span><span class="tag">Documentation</span></div>
+        </div>
+      </div>
+      <div class="ti reveal" style="transition-delay:.2s">
+        <div class="tdot"></div>
+        <div class="tcard">
+          <div class="tp">JUL 2023 — JUN 2024</div>
+          <div class="tr">HR Consultant</div>
+          <div class="tc">Hummingbird Web Solution Pvt. Ltd · Pune</div>
+          <div class="td">Rising from trainee to consultant, John closed multiple high-impact technical and business positions — Project Managers, Business Analysts, Software Developers. Designed applicant screening forms and maintained candidate tracking workflows, delivering strong hiring closure rates through strategic relationship management.</div>
+          <div class="ttags"><span class="tag">Technical Hiring</span><span class="tag">Naukri</span><span class="tag">Boolean Search</span><span class="tag">CRM</span></div>
+        </div>
+      </div>
+      <div class="ti reveal" style="transition-delay:.4s">
+        <div class="tdot"></div>
+        <div class="tcard">
+          <div class="tp">JUL 2024 — PRESENT</div>
+          <div class="tr">HR Executive</div>
+          <div class="tc">Hummingbird Web Solution Pvt. Ltd · Pune</div>
+          <div class="td">At the peak of his journey so far, John leads end-to-end recruitment for diverse roles — Developers, Testers, PMs, BAs, Designers, Sales, and Marketing. Orchestrated virtual campus drives at IITs, NITs, and IIITs. Built a 70,000+ developer talent pool and converted 50 offers within 8 months. Leverages data-driven dashboards for talent pipeline forecasting.</div>
+          <div class="ttags"><span class="tag">LinkedIn Recruiter</span><span class="tag">Campus Drives</span><span class="tag">Analytics</span><span class="tag">Pipeline</span><span class="tag">IIT / NIT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Expertise</div><h2 class="st">Crafted Skills,<br/><em>Refined Over Years</em></h2></div>
+    <div class="skills-grid">
+      <div class="sc reveal" style="transition-delay:.1s"><div class="si">🎯</div><div class="scn">Recruitment</div><ul class="sl2"><li>IT &amp; Non-IT Recruitment</li><li>End-to-End Hiring</li><li>Talent Acquisition</li><li>Screening &amp; Evaluation</li><li>Offer Rollout</li><li>Campus &amp; Bulk Hiring</li><li>Stakeholder Management</li></ul></div>
+      <div class="sc reveal" style="transition-delay:.2s"><div class="si">🔍</div><div class="scn">Sourcing Tools</div><ul class="sl2"><li>LinkedIn Recruiter Lite</li><li>Naukri</li><li>Boolean Search</li><li>Referral Hiring</li><li>Social Media Hiring</li></ul></div>
+      <div class="sc reveal" style="transition-delay:.3s"><div class="si">💻</div><div class="scn">Tech Exposure</div><ul class="sl2"><li>Java · Full Stack</li><li>Selenium · Testing</li><li>System Design</li><li>Business Analysis</li><li>UI/UX (Figma)</li><li>Agile · Scrum · Jira</li></ul></div>
+      <div class="sc reveal" style="transition-delay:.4s"><div class="si">📊</div><div class="scn">Systems &amp; Reporting</div><ul class="sl2"><li>ATS Tracking</li><li>Google Workspace</li><li>Excel Reporting</li><li>Hiring Metrics</li><li>Candidate Database Mgmt</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Highlights</div><h2 class="st">Milestones That<br/><em>Define the Journey</em></h2></div>
+    <div class="ag">
+      <div class="ac reveal" style="transition-delay:.1s"><span class="an">70K+</span><div class="at">Developer candidates built into a structured talent pool for future hiring cycles</div></div>
+      <div class="ac reveal" style="transition-delay:.2s"><span class="an">50</span><div class="at">Offer conversions achieved within just 8 months — a record closure rate</div></div>
+      <div class="ac reveal" style="transition-delay:.3s"><span class="an">10K+</span><div class="at">LinkedIn connections cultivated across IT and business communities</div></div>
+      <div class="ac reveal" style="transition-delay:.4s"><span class="an">81K+</span><div class="at">LinkedIn engagement impressions — a thriving professional voice and presence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Education</div><h2 class="st">Academic<br/><em>Foundations</em></h2></div>
+    <div class="edu-grid">
+      <div class="edu-card reveal" style="transition-delay:.1s"><div class="ed">Master of Business Administration</div><div class="es">Human Resource Management<br/>Manipal University Jaipur · Distance Learning</div><div class="ep">JUL 2024 · Expected Aug 2026</div></div>
+      <div class="edu-card reveal" style="transition-delay:.2s"><div class="ed">Bachelor of Engineering — Civil</div><div class="es">Karunya Institute of Technology &amp; Science<br/>Coimbatore, Tamil Nadu · 72.7%</div><div class="ep">AUG 2015 · MAY 2019</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Certifications</div><h2 class="st">Credentials of<br/><em>Excellence</em></h2></div>
+    <div class="cert-list">
+      <div class="ci reveal"><div class="cg">◆</div><div class="cn">Foundations of Project Management — Google</div></div>
+      <div class="ci reveal" style="transition-delay:.06s"><div class="cg">◆</div><div class="cn">Technical Recruiter — LinkedIn</div></div>
+      <div class="ci reveal" style="transition-delay:.1s"><div class="cg">◆</div><div class="cn">Interviewing Candidates — LinkedIn</div></div>
+      <div class="ci reveal" style="transition-delay:.14s"><div class="cg">◆</div><div class="cn">People Analytics — LinkedIn</div></div>
+      <div class="ci reveal" style="transition-delay:.18s"><div class="cg">◆</div><div class="cn">Performance Management — LinkedIn</div></div>
+      <div class="ci reveal" style="transition-delay:.22s"><div class="cg">◆</div><div class="cn">Employee Experience — LinkedIn</div></div>
+      <div class="ci reveal" style="transition-delay:.26s"><div class="cg">◆</div><div class="cn">Human Resource Management — Internshala</div></div>
+      <div class="ci reveal" style="transition-delay:.3s"><div class="cg">◆</div><div class="cn">Cambridge English ESOL Business — Council of Europe B1</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sw">
+    <div class="reveal"><div class="sl">✦ Let's Connect</div><h2 class="st">Begin a<br/><em>Conversation</em></h2></div>
+    <div class="reveal" style="transition-delay:.15s">
+      <p class="cinfo">📍 Pune → Relocating to Hyderabad, India</p>
+      <p class="cinfo">📞 +91 7010414524</p>
+      <div class="cdiv"></div>
+      <a href="mailto:johnnag08@gmail.com" class="ce">johnnag08@gmail.com</a><br/><br/>
+      <a href="https://www.linkedin.com/in/john-prashant-nag-49561b155" target="_blank" class="ce" style="font-size:1.18rem">LinkedIn Profile →</a>
+    </div>
+    <p class="fs reveal" style="transition-delay:.3s">Crafted with care · John Prashant Nag · 2026</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let shown=false;
+document.addEventListener('mousemove',e=>{
+  if(!shown){shown=true;cur.style.display='block';ring.style.display='block';}
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},75);
+});
+document.querySelectorAll('button,a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.width='20px';cur.style.height='20px';cur.style.marginLeft='-10px';cur.style.marginTop='-10px';cur.style.background='var(--gold-light)';
+    ring.style.width='48px';ring.style.height='48px';ring.style.marginLeft='-24px';ring.style.marginTop='-24px';ring.style.borderColor='rgba(201,168,76,.9)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.width='12px';cur.style.height='12px';cur.style.marginLeft='-6px';cur.style.marginTop='-6px';cur.style.background='var(--gold)';
+    ring.style.width='36px';ring.style.height='36px';ring.style.marginLeft='-18px';ring.style.marginTop='-18px';ring.style.borderColor='rgba(201,168,76,.55)';
+  });
+});
+
+// NAV smooth scroll (only for user clicks, not narrator)
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});
+  });
+});
+
+// NAV scroll state
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50));
+
+// PARTICLES
+const cv=document.getElementById('particles'),cx=cv.getContext('2d');
+function rs(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
+rs();window.addEventListener('resize',rs);
+const pts=Array.from({length:75},()=>({
+  x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  r:Math.random()*1.5+.3,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.08,
+  a:Math.random()*.45+.1,p:Math.random()*Math.PI*2
+}));
+(function ap(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.p+=.018;
+    if(p.y<-5)p.y=cv.height+5;if(p.x<-5)p.x=cv.width+5;if(p.x>cv.width+5)p.x=-5;
+    const a=p.a*(.65+.35*Math.sin(p.p));
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(201,168,76,${a})`;cx.fill();
+  });
+  requestAnimationFrame(ap);
+})();
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.11});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// COUNTER
+function animCnt(el,target){
+  const suffix=el.dataset.suffix||(target>=1000?'K+':target===50?'':'+');
+  const disp=target>=1000?Math.round(target/1000):target;
+  const dur=2200,steps=60,inc=disp/(dur/(1000/steps));
+  let c=0;
+  const t=setInterval(()=>{
+    c+=inc;if(c>=disp){c=disp;clearInterval(t);}
+    el.textContent=Math.floor(c).toLocaleString()+suffix;
+  },1000/steps);
+}
+const ho=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(el=>animCnt(el,parseInt(el.dataset.count)));ho.unobserve(e.target);}});},{threshold:.4});
+ho.observe(document.getElementById('hero'));
+
+// MODAL
+function closeModal(){
+  const m=document.getElementById('voiceModal');
+  m.classList.add('hide');
+  setTimeout(()=>m.style.display='none',600);
+}
+
+// NARRATION ENGINE
+const script=[
+  {text:"Welcome. I'm delighted to guide you through the remarkable journey of John Prashant Nag.",section:'#hero'},
+  {text:"John is a passionate Human Resources professional with over three and a half years of experience in IT and non-IT recruitment.",section:'#about'},
+  {text:"His expertise spans full-cycle hiring — from sourcing and screening to stakeholder coordination and successful hiring closure.",section:'#about'},
+  {text:"His journey began in October 2022 as an HR Trainee at 360 Realtors in Bangalore, where he laid the foundation of his people-first career.",section:'#journey'},
+  {text:"He grew rapidly into an HR Consultant at Hummingbird Web Solution, closing multiple high-impact technical and business positions.",section:'#journey'},
+  {text:"Today, as an HR Executive at Hummingbird, John manages end-to-end recruitment for diverse roles — from developers and testers to project managers and designers.",section:'#journey'},
+  {text:"His skills are exceptional — spanning recruitment strategy, LinkedIn sourcing, Boolean search, and deep technical hiring across Java, Full Stack, and more.",section:'#skills'},
+  {text:"His achievements speak volumes. He built a talent pool of over 70,000 developers and converted 50 offers within just 8 months.",section:'#achievements'},
+  {text:"On LinkedIn, he has cultivated over 10,000 connections and generated more than 81,000 engagement impressions.",section:'#achievements'},
+  {text:"John holds a Bachelor of Engineering from Karunya Institute, and is currently pursuing his MBA in Human Resources from Manipal University.",section:'#education'},
+  {text:"He is certified by Google, LinkedIn, Internshala, and Cambridge — a testament to his commitment to continuous growth.",section:'#certifications'},
+  {text:"This is John Prashant Nag — a talent architect who builds bridges between exceptional people and visionary organisations. Thank you for visiting.",section:'#contact'}
+];
+
+const synth=window.speechSynthesis;
+let narrating=false,idx=0,voice=null,ka=null,lastSec=null;
+const lP=document.getElementById('lPrev'),lA=document.getElementById('lActive'),lN=document.getElementById('lNext');
+const pg=document.getElementById('narrProg'),cnt=document.getElementById('narrCnt');
+
+function scrollToSection(sectionId){
+  const el=document.querySelector(sectionId);
+  if(!el)return;
+  // Offset: 70px nav + 10px breathing room
+  const top=el.getBoundingClientRect().top+window.scrollY-70;
+  window.scrollTo({top:top,behavior:'smooth'});
+}
+
+function updatePanel(i){
+  lP.textContent=i>0?script[i-1].text:'';
+  lA.textContent=script[i].text;
+  lN.textContent=i<script.length-1?script[i+1].text:'';
+  pg.style.width=Math.round(((i+1)/script.length)*100)+'%';
+  cnt.textContent=(i+1)+' / '+script.length;
+  // Scroll to section only when it changes
+  const s=script[i].section;
+  if(s!==lastSec){
+    lastSec=s;
+    // Small delay so speech starts before scroll distracts user
+    setTimeout(()=>scrollToSection(s),300);
+  }
+}
+
+function loadVoices(){
+  return new Promise(r=>{
+    const v=synth.getVoices();if(v.length){r(v);return;}
+    synth.addEventListener('voiceschanged',()=>r(synth.getVoices()),{once:true});
+    setTimeout(()=>r(synth.getVoices()),1400);
+  });
+}
+function pickVoice(vs){
+  const want=['Samantha','Google UK English Female','Karen','Victoria','Fiona','Tessa','Moira','Microsoft Zira'];
+  for(const n of want){const v=vs.find(v=>v.name.includes(n));if(v)return v;}
+  return vs.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('female'))||vs.find(v=>v.lang.startsWith('en-'))||vs[0]||null;
+}
+
+function speakIdx(i){
+  if(!narrating||i>=script.length){if(i>=script.length)finishNarr();return;}
+  idx=i;updatePanel(i);
+  const u=new SpeechSynthesisUtterance(script[i].text);
+  u.rate=.88;u.pitch=1.12;u.volume=1;
+  if(voice)u.voice=voice;
+  u.onend=()=>{if(narrating)setTimeout(()=>speakIdx(i+1),700);};
+  u.onerror=e=>{if(e.error==='interrupted')setTimeout(()=>speakIdx(i),200);else setTimeout(()=>speakIdx(i+1),350);};
+  synth.speak(u);
+}
+function finishNarr(){
+  narrating=false;clearInterval(ka);
+  lA.textContent='✦  Thank you for listening  ✦';lP.textContent='';lN.textContent='';
+  pg.style.width='100%';
+  setTimeout(()=>document.getElementById('narrationBar').classList.remove('on'),2800);
+}
+async function startNarration(){
+  closeModal();synth.cancel();
+  await new Promise(r=>setTimeout(r,300));
+  narrating=true;idx=0;lastSec=null;pg.style.width='0%';
+  document.getElementById('narrationBar').classList.add('on');
+  const vs=await loadVoices();voice=pickVoice(vs);
+  ka=setInterval(()=>{if(synth.paused&&synth.speaking)synth.resume();},8000);
+  speakIdx(0);
+}
+function stopNarration(){
+  narrating=false;clearInterval(ka);synth.cancel();
+  document.getElementById('narrationBar').classList.remove('on');
+}
+window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>
